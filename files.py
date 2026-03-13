@@ -21,7 +21,12 @@ def get_all_advancements(datapack_path: str) -> list[str]:
     return [path.join(datapack_path, i) for i in l]
 
 def read_json(path: str):
-    with open(path, "r") as f:
-        j = json.load(f)
+    try:
+        with open(path, "r") as f:
+            j = json.load(f)
 
-    return (path, j)
+        return (path, j)
+    except Exception as e:
+        print(f"Error decoding file {path}:")
+        print(e)
+        return (path, {})
