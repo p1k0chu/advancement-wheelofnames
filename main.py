@@ -31,20 +31,24 @@ def main():
     if advfile is not None:
         advancements.remove_completed(jsons, advfile)
 
-    titles: list[dict[str, str]] = []
+    entries: list[dict[str, str]] = []
     for i in jsons.values():
         if "display" in i:
             title = i["display"]["title"]
             if type(title) != str:
                 title = str(title["translate"])
-            titles.append({"text": title})
+            desc = i["display"]["description"]
+            if type(desc) != str:
+                desc = str(desc["translate"])
+            entries.append({"text": title, "message": desc})
 
     wheel = {
         "wheelConfig": {
-            "entries": titles,
+            "entries": entries,
             "maxNames": 50,
             "title": "BAC",
             "slowSpin": True,
+            "isAdvanced": False,
         }
     }
 
