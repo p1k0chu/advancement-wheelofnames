@@ -1,6 +1,6 @@
 # advancement-wheelofnames
 
-Makes you are .wheel file you can upload to
+Makes you a .wheel file you can upload to
 [wheelofnames](https://wheelofnames.com/), that contains only
 uncompleted advancements from all installed datapacks in your world.
 
