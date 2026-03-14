@@ -1,15 +1,15 @@
+from collections.abc import Iterable
 import json
 import glob
 import os
 from os import path
 
-def get_adv_file(world_path: str) -> str | None:
+def get_adv_files(world_path: str) -> Iterable[str]:
     adv_path = path.join(world_path, "advancements")
 
-    for s in os.listdir(adv_path):
-        if s.endswith(".json"):
-            return path.join(adv_path, s)
-    return None
+    return map(lambda s: path.join(adv_path, s),
+               filter(lambda s: s.endswith(".json"),
+                      os.listdir(adv_path)))
 
 def get_datapacks(world_path: str) -> list[str]:
     dp_path = path.join(world_path, "datapacks")
